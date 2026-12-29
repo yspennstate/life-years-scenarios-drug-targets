@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textgreek}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={How many life years could a drug on an Insilico Medicine target add: a scenario calculation},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage{microtype}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\title{How many life years could a drug on an Insilico Medicine target add?\\ A scenario calculation}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+No trial shows life years gained from a drug on any target of the Insilico Medicine pipeline, so any number is a scenario. We put a Gompertz hazard through the 2019 Israeli life table, which reproduces remaining life expectancy at ages 50, 60 and 70 to within about one year (the fit is high by 0.9 to 1.0 years). Under a sustained 10\% reduction in the all-cause hazard from age 50, the fitted model gives 0.98 additional years. In the examples with multiplicative hazard ratios the gains are nearly additive. Applying a 25\% hazard reduction to a cause group with an assumed constant share of 28.2\% gives about 0.7 additional years. On the life tables of 185 countries the same 10\% cut adds a median 0.97 years. Measured survival data leave the scenarios as scenarios. In one numerical analysis of released mouse survival records, which has not been repeated by a second method, rapamycin with acarbose started at 9 months gained 76.1 more days of mean survival through day 1,050 than the same pair started at 16 months, and the early pair's gain of 147.7 days is within error of the 149.4-day sum for the single drugs taken from earlier cohorts. No compound or pair has an established gain in life years for a healthy person.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Which drug for a healthy person could add life years, and how many? Calculations of the gain in life expectancy from removing or changing a cause of death have a long history \cite{keyfitz1977,olshansky1990}. The question has two layers. The first is biological: what a drug on a target does to the hazard of death. For the targets of the pipeline of Insilico Medicine this is not known. The second layer is arithmetic: given a change in the hazard, how many years follow. The arithmetic is exact once the baseline and the change are stated, and this paper does it, so that a claim about years can be read against the size of the change it needs.
+
+Section~\ref{sec:model} defines the model and checks it against a life table. Section~\ref{sec:results} gives the years for four kinds of scenario: a change in the all-cause hazard, a change in the hazard of one group of causes, a proportional transfer of a lifespan gain seen in animals, and a combination of two effects. Section~\ref{sec:global} repeats the calculation on the life tables of 185 countries and measures how the answer depends on the effect size, the share of deaths reached, the start age and adherence. Section~\ref{sec:targets} places each target in the cause group its evidence points at, and says which have an effect size in any source. Section~\ref{sec:data} sets the scenarios against measured survival data in mice and the rodent lifespan literature, for single drugs and for pairs. Sections~\ref{sec:limits} and \ref{sec:open} give the limits and five open problems.
+
+\section{Model}\label{sec:model}
+\phantomsection\label{par:model}
+\paragraph{Baseline.} Let $\mu(x)=A e^{Bx}$ be the hazard of death at age $x$. For Israel in 2019 the World Health Organization tables \cite{who_gho} give age-specific death rates by five-year group. A least-squares fit of $\log\mu$ at the group midpoints from age 40 gives $B=0.1015$ per year, which is a doubling of the hazard every 6.8 years. Write $e(x_0)=\int_0^\infty \exp\!\big(-\int_{x_0}^{x_0+t}\mu(u)\,du\big)\,dt$ for the remaining life expectancy from age $x_0$.\hypertarget{def:model}{}
+
+\paragraph{Scenario.} A drug changes the hazard to $m\,\mu(x)$ from the starting age $x_0$ on, where $m$ is the hazard multiplier. If the drug acts on a fraction $f$ of deaths and reduces the hazard of those deaths by a fraction $r$, then $m=1-fr$. The years gained are
+\hypertarget{def:gain}{}\phantomsection\label{par:gain}
+\begin{equation}\label{eq:gain}
+G(m,x_0)=e_m(x_0)-e(x_0),
+\end{equation}
+where $e_m$ uses the hazard $m\mu$. Equation~\eqref{eq:gain} assumes that the multiplier acts at every age from $x_0$, that the shares of causes do not change with age, and that the effect is the same for every person.
+
+\paragraph{Check.} Table~\ref{tab:fit} compares the fitted $e(x_0)$ with the tabulated value at ages 50, 60 and 70. The fitted baseline exceeds the tabulated life expectancies at the three ages by 0.9 to 1.0 years. These residuals do not quantify the uncertainty of the modeled gains, which vanish at $m=1$ whatever the calibration.
+
+\begin{table}[ht]
+\centering
+\caption{Remaining life expectancy in years, Israel 2019, both sexes: WHO table and Gompertz fit.}\label{tab:fit}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Age $x_0$ & WHO & Model & Model minus WHO\\
+\midrule
+\input{tab_fit.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+\phantomsection\label{par:results}
+\subsection{Change in the all-cause hazard}
+Table~\ref{tab:rule} gives $G(m,x_0)$. A 10\% cut in the hazard is worth 0.98 years at age 50, and the years fall slowly with the starting age. A 10\% increase costs 0.88. Figure~\ref{fig:gain} shows the curve and Figure~\ref{fig:surv} the survival curves behind it. The rule of thumb is about one year for each 10\% of hazard, near $m=1$: the gain is 0.98 years for $m=0.9$, and its local slope with respect to the hazard reduction $1-m$ at $m=1$ is about 9.2 years per unit reduction.
+
+\begin{table}[ht]
+\centering
+\caption{Years gained $G(m,x_0)$ for a hazard multiplier $m$ applied from age $x_0$ (Israel 2019 Gompertz fit).}\label{tab:rule}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & $x_0=50$ & $x_0=60$ & $x_0=70$\\
+\midrule
+\input{tab_rule.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_m3_gain.pdf}
+\caption{Years of remaining life gained against the hazard multiplier $m$, for three starting ages. The gain is close to linear in $1-m$ for small changes, at about 9.2 years per unit of hazard cut at age 50.}\label{fig:gain}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_m3_surv.pdf}
+\caption{Fraction alive from age 50 under the baseline hazard and under multipliers 0.9 and 0.7. The curves separate late, so most of the years come after age 80.}\label{fig:surv}
+\end{figure}
+
+\subsection{A drug that acts on one group of causes}
+Table~\ref{tab:cause} uses the shares of deaths from the United States in 2017 \cite{cdc_causes} as the fraction $f$ and three values of $r$. The shares are for all ages and the model starts at 50, so they are a rough guide. A drug that removed a quarter of deaths from heart disease and stroke would add 0.68 years, and one that removed half of them 1.41. A drug that acted on kidney disease alone would add less than 0.1 years even if it removed half.
+
+\begin{table}[ht]
+\centering
+\caption{Years gained at age 50 when a fraction $r$ of the deaths in a cause group is removed. Share: percent of all United States deaths in 2017 \cite{cdc_causes}.}\label{tab:cause}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cause group & Share (\%) & $r=0.10$ & $r=0.25$ & $r=0.50$\\
+\midrule
+\input{tab_cause.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A lifespan gain seen in animals}
+If an animal result of $p$\% longer lifespan carried over as $p$\% of remaining life, the gain at age 50 would be $0.01\,p\,e(50)$ years: Table~\ref{tab:animal}. Canagliflozin extended median lifespan of male mice by 14\% and not of female mice \cite{p32990681}, and the median of the per-study median gains for rapamycin in the eight mouse studies of the cleaned DrugAge table \cite{p28299908,drugage_rows} is 10.75\% (range 7.0 to 18.5).A proportional transfer is one assumption among several, since many mouse interventions act on causes that are a smaller share of human deaths, and the human trials of such drugs measure disease outcomes, not lifespan. The rows of the table with $p=4$ and $p=8$ are grid values and not results of a study.
+
+\begin{table}[ht]
+\centering
+\caption{Years at age 50 if a lifespan gain of $p$ percent in animals transferred in proportion.}\label{tab:animal}
+\begin{tabular}{@{}cc@{}}
+\toprule
+$p$ (\%) & Years gained\\
+\midrule
+\input{tab_animal.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two effects together}
+Table~\ref{tab:combo} multiplies two hazard multipliers, which is what two drugs acting independently on the hazard do. The gain of the product is almost the sum of the single gains: the two columns differ by at most 0.02 years, which is the curvature of the model and not an interaction between drugs. Two drugs enhance each other when their joint multiplier is smaller than the product $m_1m_2$ of the single multipliers. That is a measured quantity, a joint hazard ratio from a trial of the combination. No source examined here reports one for people; Section~\ref{sec:data} gives what survival experiments in mice show for three pairs.
+
+\begin{table}[ht]
+\centering
+\caption{Two independent effects at age 50: the product multiplier, the years gained, and the sum of the two single gains. The effects are assumed to be multiplicative on the all-cause hazard-ratio scale.}\label{tab:combo}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Multipliers & Product & Years gained & Sum of single gains\\
+\midrule
+\input{tab_combo_v2.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{sec_global_v5}
+
+\section{The targets}\label{sec:targets}
+For each target Table~\ref{tab:targets} names the cause group its aging evidence points at, whether any source gives an effect size on mortality for a drug on that target, and the range of years that follows from Table~\ref{tab:cause} for $r$ between 0.10 and 0.25. The cause group is our reading of the published evidence on the role of each target in aging and not a measurement. The effect size column is mostly empty because no trial of a drug on these targets reports mortality in a healthy population. Mortality results exist for drugs on one pipeline target, GLP-1R, and for a drug on a target outside the pipeline. Liraglutide lowered death from any cause from 9.6\% to 8.2\% (hazard ratio 0.85) in people with type 2 diabetes at high cardiovascular risk over 3.8 years \cite{p27295427}, and semaglutide had a hazard ratio of 0.80 in people with type 2 diabetes and chronic kidney disease over 3.4 years \cite{p38785209}. Empagliflozin, an SGLT2 inhibitor, lowered death from any cause from 8.3\% to 5.7\% in people with type 2 diabetes and cardiovascular disease over 3.1 years \cite{p26378978}. All three populations are ill and none is a healthy person at 50. Applied as hazard multipliers from age 50, the two GLP-1R ratios correspond to 1.5 and 2.1 years in the model. Death from any cause was an exploratory outcome in LEADER and a confirmatory secondary outcome in FLOW, the follow-up was a few years, and the trials measured neither lifetime nor healthy people, so these figures are not an estimate for a healthy person.
+
+\begin{longtable}{@{}p{0.12\textwidth} p{0.28\textwidth} p{0.26\textwidth} p{0.26\textwidth}@{}}
+\caption{Targets, the cause group the evidence points at, the effect size available, and the years from Table~\ref{tab:cause} at $r=0.10$ to $0.25$.}\label{tab:targets}\\
+\toprule
+Target & Cause group in the evidence & Effect size on mortality & Years at age 50\\
+\midrule
+\endfirsthead
+\toprule
+Target & Cause group in the evidence & Effect size on mortality & Years at age 50\\
+\midrule
+\endhead
+NLRP3 & inflammation behind heart disease, dementia, diabetes & none in humans; mouse knockout resists age-related decline \cite{p24093676} & heart disease and stroke: +0.26 to +0.68\\
+GLP-1R & heart disease, diabetes, kidney disease & death from any cause in diseased populations (an exploratory outcome in the LEADER trial and a confirmatory secondary outcome in the FLOW trial, neither measuring lifetime survival in healthy adults): HR 0.85 with liraglutide \cite{p27295427}, HR 0.80 with semaglutide \cite{p38785209}; a class reviewed among candidates for anti-aging medicines \cite{p38181790} & heart disease and stroke +0.26 to +0.68; diabetes +0.03 to +0.07; +1.5 and +2.1 as a constant multiplier from age 50, see the text\\
+GIPR & diabetes, body composition & none & diabetes +0.03 to +0.07\\
+APJ (activation) & muscle and heart function & none; apelin restores muscle function in old mice \cite{p30061698} & heart disease and stroke +0.26 to +0.68\\
+TNIK & idiopathic pulmonary fibrosis, which is not part of the chronic lower respiratory disease group (ICD-10 J84.1 lies outside J40--J47) & none; the phase 2a trial in fibrosis had safety as its primary endpoint and also measured lung function over 12 weeks \cite{p40461817} & no row computed; fibrosis deaths are a small share of all deaths\\
+TEAD (blockade as senolytic) & broad age-related decline & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[tab:rule]{p.~\pageref*{tab:rule}}\\\addlinespace[8pt]
+PHD1/2, Nav1.8, NR3C1 & kidney, pain, stress response & none & kidney disease +0.02 to +0.04; pain: none by construction\\
+KRAS, USP1, QPCTL, KIF18A, CDK12, PRMT5, MAT2A, FGFR2/3, CBLB, VAV1, DGKA & cancer & none for a healthy person; the drugs treat tumors, and erdafitinib gave longer overall survival than chemotherapy in metastatic urothelial carcinoma with FGFR alterations (hazard ratio 0.64) \cite{p37870920} & cancer +0.20 to +0.51 if a fraction of cancer deaths were avoided\\
+WRN, ENPP1, KAT6 (blockade) & premature aging, vascular calcification, blood-forming cells & no hazard ratio or lifespan result for a drug; loss of WRN function causes Werner syndrome \cite{p15591207}, which is a lifelong loss and not a blockade for a period, so harm from a drug cannot be excluded & a multiplier above one, for example $m=1.1$ costs 0.9 years\\
+\bottomrule
+\end{longtable}
+
+Some drugs that act on the listed targets have survival data in defined patient populations. These results do not establish years of life gained through geroprotection in healthy adults.
+
+\input{sec_data_v4}
+
+\section{Limits}\label{sec:limits}
+The numbers are arithmetic on assumed multipliers. The fit is 0.9 to 1.0 years high at ages 50 to 70 when the open group 85+ is placed at age 92.5, as here. The placement matters: with the group at 90.7 the fitted $e(50)$ is 34.52 years and with it at 88 it is 33.96 years (exact integration of the fitted hazard), against 34.02 years in the table, and the gain from a 10\% cut in the hazard at age 50 is then 0.93 years instead of 0.98 (a hazard that is constant within each age group gives 1.11 years with the published 85+ rate and 1.02 years with the rate implied by $e(85)$, which also matches the table's $e(50)$). The statement that a 10\% cut is worth about one year holds within that spread. In the tables above the shares of causes are for all ages in the United States in 2017 and the hazard is for Israel in 2019; Section~\ref{sec:global} uses the cause shares of the WHO estimates by age group and the life table of each country. An effect that is a fixed fraction of the hazard at every age is a convenient choice and not a property of any drug. Competing risks are handled only through the single multiplier. The mouse figures of Section~\ref{sec:data} are means over a fixed window of a mouse life, taken from one program with its own control groups; they are not hazard ratios, and the rule that converts them into one is a convention. Nothing here is a prediction for a person, a dose or a drug, and a larger number in a table is not more likely than a smaller one.
+
+\section{Open problems}\label{sec:open}
+(1) Which mortality effect size can be read from a trial of a drug on one of these targets in a healthy population? Incretin trials report death from any cause in diseased groups \cite{p27295427,p38785209}; the question is the same measurement in people without disease. (2) Is the joint hazard ratio of two drugs, which differs from the product $m_1m_2$ exactly when they interact, measurable in an aging trial, and at what sample size? In mice the same question needs one cohort with both single drugs, the pair and a shared control (Section~\ref{sec:data}). (3) How large is the error from using all-ages shares of causes instead of shares at 50 and older, and which way does it push the cause-group rows? (4) For the targets whose blockade points toward faster aging, what hazard ratio would the first early signals imply, for example neutropenia and anemia for KAT6 inhibitors \cite{p38824244}? (5) Does a Gompertz--Makeham form, which adds a constant term to the Gompertz hazard \cite{gompertz1825}, change the rule of one year per 10\% of hazard?
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above. Insilico Medicine, whose pipeline is the subject of this paper, carried out none of the calculations and wrote none of the text.
+
+\section*{Code and data availability}
+The programs and result tables of this paper are in the repository \url{https://github.com/yspennstate/life-years-scenarios-drug-targets}. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is described at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+The scripts and data of this paper are in the folder that accompanies the manuscript: \texttt{fetch\_who.py} and \texttt{who\_isr.csv} (WHO life table rows), \texttt{cdc\_causes.json} (shares of causes), \texttt{m4\_drugage.tsv} (summary rows per compound; the per-study rows for rapamycin are those of the cleaned DrugAge table \cite{drugage_rows}), \texttt{core.py} (fit and remaining life expectancy), \texttt{make\_m3.py} (tables and figures). The scripts of Section~\ref{sec:global} (\texttt{s1\_fetch.py}, \texttt{s1b\_fetch\_ghe.py}, \texttt{s2\_prep.py}, \texttt{lycore.py}, \texttt{s3\_run.py}, \texttt{s4\_sens.py}, \texttt{s5\_report.py}), the country table and the summary of the numbers are in the subfolder \texttt{global}. The numbers of Section~\ref{sec:data} are in \texttt{mouse\_regimens.csv} (the three combination rows), \texttt{ssa\_analysis\_values.csv} and \texttt{scenario\_counts.csv} (values taken from the analysis of the mouse-survival data), and \texttt{who\_usa.csv} with \texttt{fetch\_who\_usa.py} (United States death rates). The script \texttt{lifeyears\_check.py} recomputes the derived quantities and writes the table bodies of that section. The scripts and full result tables of the mouse-survival analysis (the regimen table and the DrugAge comparison tables) are not part of the supplement, so the figures taken from that analysis are transcribed values. The animal-level survival records are those released with \cite{p41258280}, and the DrugAge table is that of \cite{p28299908}. The sources were read on 26 and 27 December 2026.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Claude Sonnet 5.5 (Anthropic) wrote the code of Sections~\ref{sec:model} and~\ref{sec:results}, the script \texttt{lifeyears\_check.py}, Section~\ref{sec:data} and the text of the paper. Further Claude Sonnet sessions fitted the 1,110 life tables, ran the sensitivity analysis of Section~\ref{sec:global} and the cause-group calculation of Section~\ref{sec:cause}, and reran the scripts; one derived the life expectancy a second way by integrating the survival curve, and another refitted one country with its own implementation. One Codex seat (OpenAI, gpt-6.3-astra at high reasoning effort) produced the restricted mean survival times and bootstrap intervals of Section~\ref{sec:data}, the comparisons with the DrugAge table and the scenario counts of Table~\ref{tab:kscen}. Further Codex readers (gpt-6.3-astra) compared the statements of the manuscript with the abstracts of the cited papers, refitted the Israeli model and the global tables, and proposed wording changes. Further Claude Sonnet sessions checked the manuscript against the result files and the references. The survival estimates, the DrugAge comparisons and the counts were not repeated by a second method; Section~\ref{sec:datacheck} states which derived numbers were recomputed. No formal verification was used, and the calculations are floating-point Python scripts. The data come from the WHO Global Health Observatory, the National Center for Health Statistics, DrugAge and the animal-level records released with \cite{p41258280}. The Gompertz hazard \cite{gompertz1825} and the calculation of years from a change in the hazard are standard \cite{keyfitz1977,olshansky1990}; the Interventions Testing Program data and the combination study of \cite{p36179270} are the work of their authors, and the new content here is the scenario tables, the assignment of the targets to cause groups and the comparison of Section~\ref{sec:data}. Statements about a trial or a paper were compared with its abstract; the papers of Gompertz, Keyfitz and Olshansky and colleagues were not read in full, and the full text of \cite{p36179270} was not read. Nothing is claimed about their findings beyond what is cited. The author chose the scenario form and directed the work. These agents worked through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}. The author takes full responsibility for the content of the paper and for decisions concerning its dissemination.
+
+\bibliographystyle{unsrt}
+\bibliography{refs_m3,refs_brain}
+
+\clearpage
+\section*{Notation and terms}
+\setlength{\tabcolsep}{6pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{longtable}{@{}p{0.14\textwidth} p{0.38\textwidth} p{0.22\textwidth} p{0.18\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where used & Definition\\
+\midrule
+\endhead
+$\mu(x)$, $A$, $B$ & hazard of death at age $x$, $Ae^{Bx}$, with $B=0.1015$ per year & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\addlinespace[8pt]
+$e(x_0)$ & remaining life expectancy from age $x_0$ & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\addlinespace[8pt]
+$m$ & hazard multiplier applied from age $x_0$ & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:gain]{p.~\pageref*{par:gain}}\\\addlinespace[8pt]
+$f$, $r$ & share of deaths the drug acts on, and fraction of them removed; $m=1-fr$ & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\addlinespace[8pt]
+$G(m,x_0)$ & years gained & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:gain]{p.~\pageref*{par:gain}}\\\addlinespace[8pt]
+$p$ & percent lifespan gain in animals & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[par:results]{p.~\pageref*{par:results}}\\\addlinespace[8pt]
+$x$, $x_0$ & age; the age from which the multiplier acts & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:gain]{p.~\pageref*{par:gain}}\\\addlinespace[8pt]
+$m_1$, $m_2$ & hazard multipliers of two drugs; the product $m_1m_2$ is the joint multiplier & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[par:results]{p.~\pageref*{par:results}}\\\addlinespace[8pt]
+$A$, $B$, $C$ (Section~\ref{sec:global}) & excess rate at age 30, growth rate and Makeham constant of $\mu(x)=C+Ae^{B(x-30)}$; not the $A$ of Section~\ref{sec:model} & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+$s$, $q$ & start age of a drug and adherence in the sensitivity analysis & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+$I_1(\cdot)$ & first-order Sobol index of the named input & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+S1, S2, S3 & scenarios of Section~\ref{sec:global}: a uniform 10\% hazard cut from age 50, a 10\% cut of cardiovascular deaths from age 50, and a uniform 10\% cut from age 60 & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+$k$ & fraction by which a Gompertz hazard is cut uniformly in the age-shift identity & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+$z$, $E_1$ & $z=(A/B)e^{B(x-30)}$ and the exponential integral, in the closed form of the life expectancy & \hyperref[sec:global]{\S\ref*{sec:global}} & \hyperref[par:global]{p.~\pageref*{par:global}}\\\addlinespace[8pt]
+${}_{\infty}M_{85}$ & published death rate of the open age group 85+, and the three conventions A, B and C for the hazard in that group (constant at the published rate; constant at $1/e(85)$; Gompertz from 85) & \hyperref[sec:cause]{\S\ref*{sec:cause}} & \hyperref[par:cause]{p.~\pageref*{par:cause}}\\\addlinespace[8pt]
+HR & hazard ratio: the multiplier $m$ of the hazard, here for a rodent-based scenario or a trial & \hyperref[sec:model]{\S\ref*{sec:model}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\addlinespace[8pt]
+RMST & restricted mean survival time: the area under the Kaplan--Meier curve up to day 1,050 from birth, in days & \hyperref[sec:itp]{\S\ref*{sec:itp}} & \hyperref[par:itp]{p.~\pageref*{par:itp}}\\\addlinespace[8pt]
+Gain, residual & the difference in RMST from the concurrent control; the gain of a pair minus the sum of the gains of its single drugs & \hyperref[sec:itp]{\S\ref*{sec:itp}} & \hyperref[par:mouse]{p.~\pageref*{par:mouse}}\\\addlinespace[8pt]
+$x$ (Section~\ref{sec:hrscen}) & fractional change in lifespan of a rodent intervention; not the age $x$ of Section~\ref{sec:model} & \hyperref[sec:hrscen]{\S\ref*{sec:hrscen}} & \hyperref[par:hrscen]{p.~\pageref*{par:hrscen}}\\\addlinespace[8pt]
+$k$ (Section~\ref{sec:hrscen}) & exponent in $\mathrm{HR}=(1+x)^{-k}$ converting a rodent change into a hazard ratio; a convention; not the $k$ of Section~\ref{sec:global} & \hyperref[sec:hrscen]{\S\ref*{sec:hrscen}} & \hyperref[par:hrscen]{p.~\pageref*{par:hrscen}}\\\addlinespace[8pt]
+\bottomrule
+\end{longtable}
+
+\end{document}
